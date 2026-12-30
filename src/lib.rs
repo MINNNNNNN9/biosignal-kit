@@ -4,6 +4,7 @@
 //! synthetic physiological waveform generators, digital filters,
 //! QRS/R-peak detection, and HRV analysis.
 
+pub mod ecg;
 pub mod error;
 pub mod filter;
 pub mod normalize;
