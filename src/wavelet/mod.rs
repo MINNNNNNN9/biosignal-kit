@@ -3,6 +3,12 @@
 //! Supports orthogonal Haar and Daubechies-4 (`db4`) wavelets with periodic boundary
 //! extension, providing exact reconstruction and Parseval energy preservation.
 
+pub mod denoise;
+
+pub use denoise::{
+    apply_threshold, visushrink_denoise, wavedec, waverec, ThresholdMode, WaveletDecomposition,
+};
+
 use crate::error::{BiosignalError, Result};
 use crate::signal::validate_finite;
 
