@@ -7,6 +7,7 @@
 pub mod ecg;
 pub mod error;
 pub mod filter;
+pub mod hrv;
 pub mod normalize;
 pub mod signal;
 pub mod stats;
