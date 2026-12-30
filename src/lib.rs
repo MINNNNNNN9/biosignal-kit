@@ -5,6 +5,7 @@
 //! QRS/R-peak detection, and HRV analysis.
 
 pub mod error;
+pub mod filter;
 pub mod normalize;
 pub mod signal;
 pub mod stats;
