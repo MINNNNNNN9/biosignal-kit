@@ -2,9 +2,11 @@
 //!
 //! `biosignal-kit` provides modular, zero-dependency DSP primitives,
 //! synthetic physiological waveform generators, digital filters,
-//! QRS/R-peak detection, PPG pulse analysis, spectral analysis, and HRV metrics.
+//! QRS/R-peak detection, PPG pulse analysis, EEG sleep features,
+//! spectral analysis, and HRV metrics.
 
 pub mod ecg;
+pub mod eeg;
 pub mod error;
 pub mod filter;
 pub mod hrv;
