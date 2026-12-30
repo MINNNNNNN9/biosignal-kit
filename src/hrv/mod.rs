@@ -1,10 +1,12 @@
 //! Heart Rate Variability (HRV) analysis metrics (time-domain, frequency-domain, geometric, nonlinear).
 
+pub mod dfa;
 pub mod entropy;
 pub mod freq_domain;
 pub mod poincare;
 pub mod time_domain;
 
+pub use dfa::{compute_dfa_hrv, dfa_alpha, DfaHrv};
 pub use entropy::{approximate_entropy, sample_entropy};
 pub use freq_domain::{compute_frequency_domain_hrv, FrequencyDomainHrv};
 pub use poincare::{compute_poincare_hrv, PoincareHrv};
