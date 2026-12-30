@@ -12,6 +12,7 @@ pub mod emg;
 pub mod error;
 pub mod filter;
 pub mod hrv;
+pub mod io;
 pub mod normalize;
 pub mod ppg;
 pub mod resample;
