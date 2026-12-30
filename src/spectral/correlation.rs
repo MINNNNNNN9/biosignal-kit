@@ -193,9 +193,7 @@ mod tests {
 
         // y is delayed by +12 samples relative to x (y[n] = x[n - 12])
         let mut y = vec![0.0; n];
-        for i in 12..n {
-            y[i] = x[i - 12];
-        }
+        y[12..n].copy_from_slice(&x[..(n - 12)]);
 
         let est = estimate_lag(&x, &y, 100.0, Some(30)).unwrap();
         assert_eq!(est.lag_samples, 12);

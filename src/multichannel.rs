@@ -64,7 +64,7 @@ impl MultiChannelSignal {
         }
 
         let mut channels = Vec::with_capacity(rows.len());
-        for (label, data) in labels.into_iter().zip(rows.into_iter()) {
+        for (label, data) in labels.into_iter().zip(rows) {
             channels.push(Signal::new(data, sample_rate)?.with_label(label));
         }
         Self::new(channels)
@@ -253,7 +253,7 @@ mod tests {
 
     #[test]
     fn car_removes_common_mode_interference_and_sums_to_zero() {
-        let common = vec![10.0, -5.0, 8.0, 2.0];
+        let common = [10.0, -5.0, 8.0, 2.0];
         let ch1: Vec<f64> = common.iter().zip([1.0, 2.0, -1.0, 0.5]).map(|(c, s)| c + s).collect();
         let ch2: Vec<f64> = common.iter().zip([-1.0, 0.0, 2.0, -0.5]).map(|(c, s)| c + s).collect();
         let ch3: Vec<f64> = common.iter().zip([0.0, -2.0, -1.0, 0.0]).map(|(c, s)| c + s).collect();
