@@ -3,6 +3,8 @@
 //! All stochastic generators use an explicit seed (xorshift64* + Box-Muller)
 //! so tests and benchmarks are 100% reproducible without external crate dependencies.
 
+pub mod ecg;
+
 use std::f64::consts::TAU;
 
 use crate::error::{BiosignalError, Result};
