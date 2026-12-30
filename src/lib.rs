@@ -19,6 +19,7 @@ pub mod resp;
 pub mod signal;
 pub mod spectral;
 pub mod stats;
+pub mod streaming;
 pub mod synth;
 pub mod wavelet;
 pub mod window;
