@@ -15,6 +15,7 @@ pub mod filter;
 pub mod hrv;
 pub mod imu;
 pub mod io;
+pub mod multichannel;
 pub mod normalize;
 pub mod ppg;
 pub mod resample;
