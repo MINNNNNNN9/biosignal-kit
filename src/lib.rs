@@ -19,6 +19,7 @@ pub mod ppg;
 pub mod resample;
 pub mod resp;
 pub mod signal;
+pub mod sleep;
 pub mod spectral;
 pub mod stats;
 pub mod streaming;
