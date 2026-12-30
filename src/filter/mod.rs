@@ -1,5 +1,6 @@
 //! Digital filtering primitives for biomedical signals (smoothing, DC blocking, IIR biquads, Butterworth SOS, Savitzky-Golay, zero-phase, nonlinear).
 
+pub mod adaptive;
 pub mod basic;
 pub mod biquad;
 pub mod butterworth;
@@ -7,6 +8,7 @@ pub mod nonlinear;
 pub mod savgol;
 pub mod zero_phase;
 
+pub use adaptive::{cancel_powerline_nlms, AdaptiveResult, NlmsFilter};
 pub use basic::{dc_blocker, exponential_moving_average, moving_average};
 pub use biquad::Biquad;
 pub use butterworth::SosCascade;
