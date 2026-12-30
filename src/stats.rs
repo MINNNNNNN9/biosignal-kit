@@ -88,6 +88,49 @@ pub fn peak_to_peak(samples: &[f64]) -> Result<f64> {
     Ok(max_v - min_v)
 }
 
+/// Computes the `q`-th percentile (`0.0 <= q <= 100.0`) using linear interpolation.
+pub fn percentile(samples: &[f64], q: f64) -> Result<f64> {
+    if samples.is_empty() {
+        return Err(BiosignalError::EmptySignal);
+    }
+    validate_finite(samples)?;
+    if !q.is_finite() || !(0.0..=100.0).contains(&q) {
+        return Err(BiosignalError::InvalidParameter {
+            name: "q",
+            reason: "percentile must be within [0.0, 100.0]",
+        });
+    }
+    let mut sorted = samples.to_vec();
+    sorted.sort_by(|a, b| a.total_cmp(b));
+    if sorted.len() == 1 {
+        return Ok(sorted[0]);
+    }
+    let pos = (q / 100.0) * (sorted.len() - 1) as f64;
+    let lo = pos.floor() as usize;
+    let hi = pos.ceil() as usize;
+    let frac = pos - lo as f64;
+    Ok(sorted[lo] * (1.0 - frac) + sorted[hi] * frac)
+}
+
+/// Computes the median (50th percentile) of a signal.
+pub fn median(samples: &[f64]) -> Result<f64> {
+    percentile(samples, 50.0)
+}
+
+/// Computes the interquartile range (`Q3 - Q1`).
+pub fn iqr(samples: &[f64]) -> Result<f64> {
+    let q75 = percentile(samples, 75.0)?;
+    let q25 = percentile(samples, 25.0)?;
+    Ok(q75 - q25)
+}
+
+/// Computes the median absolute deviation (`median(|x - median(x)|)`).
+pub fn mad(samples: &[f64]) -> Result<f64> {
+    let med = median(samples)?;
+    let deviations: Vec<f64> = samples.iter().map(|&x| (x - med).abs()).collect();
+    median(&deviations)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -122,5 +165,25 @@ mod tests {
             })
         );
         assert!((population_variance(&[42.0]).unwrap()).abs() < 1e-12);
+    }
+
+    #[test]
+    fn robust_statistics_handle_outliers_and_interpolation() {
+        let odd = [10.0, 1.0, 3.0, 2.0, 100.0];
+        assert!((median(&odd).unwrap() - 3.0).abs() < 1e-12);
+        assert!((mad(&odd).unwrap() - 2.0).abs() < 1e-12);
+
+        let even = [1.0, 2.0, 3.0, 4.0];
+        assert!((median(&even).unwrap() - 2.5).abs() < 1e-12);
+        assert!((percentile(&even, 0.0).unwrap() - 1.0).abs() < 1e-12);
+        assert!((percentile(&even, 100.0).unwrap() - 4.0).abs() < 1e-12);
+        assert!((iqr(&even).unwrap() - 1.5).abs() < 1e-12);
+    }
+
+    #[test]
+    fn percentile_rejects_out_of_range_q() {
+        assert!(percentile(&[1.0, 2.0], -0.1).is_err());
+        assert!(percentile(&[1.0, 2.0], 100.1).is_err());
+        assert!(percentile(&[1.0, 2.0], f64::NAN).is_err());
     }
 }
