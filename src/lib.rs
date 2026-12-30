@@ -6,6 +6,7 @@
 
 pub mod error;
 pub mod signal;
+pub mod stats;
 
 pub use error::{BiosignalError, Result};
 pub use signal::Signal;
