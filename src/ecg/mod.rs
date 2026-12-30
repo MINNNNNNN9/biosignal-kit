@@ -1,11 +1,15 @@
 //! Electrocardiogram (ECG) processing and QRS/R-peak detection algorithms.
 
+pub mod morphology;
 pub mod pan_tompkins;
 pub mod qtc;
 pub mod rpeak;
 pub mod rr_clean;
 pub mod sqi;
 
+pub use morphology::{
+    estimate_isoelectric_baseline, measure_st_segments, BeatStMeasurement, StConfig, StSummary,
+};
 pub use pan_tompkins::{derivative_5pt, pan_tompkins_energy, PanTompkinsStages};
 pub use qtc::{compute_qtc_all, correct_qt, QtcFormula, QtcSummary};
 pub use rpeak::{detect_r_peaks, rr_intervals_ms};
