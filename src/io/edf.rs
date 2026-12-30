@@ -397,11 +397,7 @@ pub fn parse_edf(bytes: &[u8]) -> Result<EdfFile> {
     let bytes_per_record: usize = sig_headers.iter().map(|s| s.samples_per_record * 2).sum();
     let payload = &bytes[header_bytes..];
     let actual_records = if num_data_records < 0 {
-        if bytes_per_record == 0 {
-            0
-        } else {
-            payload.len() / bytes_per_record
-        }
+        payload.len().checked_div(bytes_per_record).unwrap_or(0)
     } else {
         num_data_records as usize
     };
@@ -430,7 +426,7 @@ pub fn parse_edf(bytes: &[u8]) -> Result<EdfFile> {
     }
 
     let mut signals = Vec::with_capacity(ns);
-    for (hdr, samples) in sig_headers.iter().zip(channel_samples.into_iter()) {
+    for (hdr, samples) in sig_headers.iter().zip(channel_samples) {
         let fs = hdr.samples_per_record as f64 / record_duration_secs;
         let mut sig = Signal::new(samples, fs)?;
         if !hdr.label.is_empty() {
