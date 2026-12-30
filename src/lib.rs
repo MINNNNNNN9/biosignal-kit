@@ -8,6 +8,7 @@ pub mod error;
 pub mod normalize;
 pub mod signal;
 pub mod stats;
+pub mod synth;
 
 pub use error::{BiosignalError, Result};
 pub use signal::Signal;
