@@ -3,7 +3,9 @@
 pub mod pan_tompkins;
 pub mod rpeak;
 pub mod rr_clean;
+pub mod sqi;
 
 pub use pan_tompkins::{derivative_5pt, pan_tompkins_energy, PanTompkinsStages};
 pub use rpeak::{detect_r_peaks, rr_intervals_ms};
 pub use rr_clean::{clean_rr_intervals, CleanedRr, RrCleanConfig};
+pub use sqi::{compute_ecg_sqi, EcgSqi};
