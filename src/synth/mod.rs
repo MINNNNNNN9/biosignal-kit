@@ -4,6 +4,7 @@
 //! so tests and benchmarks are 100% reproducible without external crate dependencies.
 
 pub mod ecg;
+pub mod ppg;
 
 use std::f64::consts::TAU;
 
