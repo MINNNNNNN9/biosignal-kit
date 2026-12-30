@@ -10,6 +10,7 @@ pub mod eda;
 pub mod eeg;
 pub mod emg;
 pub mod error;
+pub mod features;
 pub mod filter;
 pub mod hrv;
 pub mod imu;
