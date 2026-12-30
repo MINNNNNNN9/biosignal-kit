@@ -10,6 +10,7 @@ pub mod filter;
 pub mod hrv;
 pub mod normalize;
 pub mod signal;
+pub mod spectral;
 pub mod stats;
 pub mod synth;
 pub mod window;
