@@ -20,6 +20,7 @@ pub mod signal;
 pub mod spectral;
 pub mod stats;
 pub mod synth;
+pub mod wavelet;
 pub mod window;
 
 pub use error::{BiosignalError, Result};
