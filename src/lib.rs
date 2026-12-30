@@ -5,5 +5,7 @@
 //! QRS/R-peak detection, and HRV analysis.
 
 pub mod error;
+pub mod signal;
 
 pub use error::{BiosignalError, Result};
+pub use signal::Signal;
