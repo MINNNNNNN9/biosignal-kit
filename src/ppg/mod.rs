@@ -4,6 +4,7 @@
 pub mod blood_pressure;
 pub mod hemodynamics;
 pub mod morphology;
+pub mod odi;
 pub mod sqi;
 pub mod stiffness;
 
@@ -15,6 +16,7 @@ pub use hemodynamics::{
     compute_ptt_ms, estimate_spo2_ratio, pulse_wave_velocity_m_s, PttSummary, Spo2Estimate,
 };
 pub use morphology::{analyze_ppg_apg, compute_apg, ApgSummary, ApgWaves};
+pub use odi::{compute_spo2_odi, DesaturationEvent, OdiConfig, OdiSeverity, OdiSummary};
 pub use sqi::{compute_ppg_sqi, PpgSqi};
 pub use stiffness::{analyze_arterial_stiffness, ArterialStiffnessSummary, BeatStiffness};
 
