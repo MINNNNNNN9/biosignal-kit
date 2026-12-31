@@ -2,10 +2,14 @@
 
 pub mod csp;
 pub mod ica;
+pub mod laplacian;
 pub mod pca;
 
 pub use csp::{fit_csp, CspModel};
 pub use ica::{fast_ica, FastIcaConfig, FastIcaModel};
+pub use laplacian::{
+    surface_laplacian, surface_laplacian_from_coords, surface_laplacian_weighted,
+};
 pub use pca::{compute_pca, PcaModel};
 
 use crate::error::{BiosignalError, Result};
