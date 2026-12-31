@@ -2,10 +2,12 @@
 //! pulse foot (onset) localization, systolic rise time, and pulse rate estimation.
 
 pub mod hemodynamics;
+pub mod sqi;
 
 pub use hemodynamics::{
     compute_ptt_ms, estimate_spo2_ratio, pulse_wave_velocity_m_s, PttSummary, Spo2Estimate,
 };
+pub use sqi::{compute_ppg_sqi, PpgSqi};
 
 use crate::error::{BiosignalError, Result};
 use crate::filter::SosCascade;
