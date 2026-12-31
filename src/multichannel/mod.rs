@@ -5,6 +5,7 @@ pub mod granger;
 pub mod ica;
 pub mod laplacian;
 pub mod pca;
+pub mod pdc;
 
 pub use csp::{fit_csp, CspModel};
 pub use granger::{granger_causality, GrangerResult};
@@ -13,6 +14,7 @@ pub use laplacian::{
     surface_laplacian, surface_laplacian_from_coords, surface_laplacian_weighted,
 };
 pub use pca::{compute_pca, PcaModel};
+pub use pdc::{compute_pdc, fit_mvar, MvarModel, PdcResult};
 
 use crate::error::{BiosignalError, Result};
 use crate::signal::{validate_sample_rate, Signal};
