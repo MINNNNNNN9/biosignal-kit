@@ -12,6 +12,7 @@ pub mod emg;
 pub mod eog;
 pub mod error;
 pub mod features;
+pub mod ffi;
 pub mod filter;
 pub mod hrv;
 pub mod imu;
