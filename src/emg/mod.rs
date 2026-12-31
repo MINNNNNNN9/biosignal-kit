@@ -1,4 +1,8 @@
-//! Surface Electromyography (sEMG) time- and frequency-domain activation and fatigue metrics.
+//! Surface Electromyography (sEMG) time- and frequency-domain activation, onset, and fatigue metrics.
+
+pub mod onset;
+
+pub use onset::{detect_emg_onsets, EmgBurst, EmgOnsetConfig};
 
 use crate::eeg::median_frequency;
 use crate::error::{BiosignalError, Result};
