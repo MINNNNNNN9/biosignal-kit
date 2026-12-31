@@ -1,5 +1,9 @@
 //! Real-time streaming primitives: fixed-capacity ring buffer, online Welford statistics,
-//! and sliding-window statistics for sample-by-sample physiological processing.
+//! sliding-window statistics, and sample-by-sample ECG R-peak detection.
+
+pub mod rpeak;
+
+pub use rpeak::{RPeakEvent, StreamingRPeakConfig, StreamingRPeakDetector};
 
 use crate::error::{BiosignalError, Result};
 
