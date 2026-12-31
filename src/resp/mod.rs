@@ -1,4 +1,11 @@
-//! Respiratory signal analysis: breath segmentation, respiratory rate (BrPM), and I:E ratio.
+//! Respiratory signal analysis: breath segmentation, respiratory rate (BrPM), I:E ratio,
+//! and apnea/hypopnea event detection.
+
+pub mod apnea;
+
+pub use apnea::{
+    detect_apnea_hypopnea, ApneaConfig, ApneaEvent, ApneaEventKind, ApneaSummary,
+};
 
 use crate::error::{BiosignalError, Result};
 use crate::filter::SosCascade;

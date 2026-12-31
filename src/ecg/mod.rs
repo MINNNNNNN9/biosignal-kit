@@ -1,5 +1,6 @@
 //! Electrocardiogram (ECG) processing and QRS/R-peak detection algorithms.
 
+pub mod delineation;
 pub mod morphology;
 pub mod pan_tompkins;
 pub mod qtc;
@@ -7,6 +8,7 @@ pub mod rpeak;
 pub mod rr_clean;
 pub mod sqi;
 
+pub use delineation::{delineate_ecg_beats, BeatFiducials, DelineationSummary};
 pub use morphology::{
     estimate_isoelectric_baseline, measure_st_segments, BeatStMeasurement, StConfig, StSummary,
 };
