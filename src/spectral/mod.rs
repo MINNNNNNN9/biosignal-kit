@@ -1,5 +1,6 @@
 //! Spectral analysis: radix-2 FFT/IFFT, Welch PSD, bandpower integration, and Lomb-Scargle.
 
+pub mod ar;
 pub mod bandpower;
 pub mod correlation;
 pub mod cwt;
@@ -11,6 +12,7 @@ pub mod psd;
 pub mod stft;
 pub mod wavelet;
 
+pub use ar::{ar_psd, burg_ar, ArModel};
 pub use bandpower::{bandpower, peak_frequency_in_band};
 pub use correlation::{
     autocorrelation, cross_correlation, estimate_lag, CrossCorrelation, LagEstimate,
