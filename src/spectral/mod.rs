@@ -2,6 +2,7 @@
 
 pub mod ar;
 pub mod bandpower;
+pub mod bispectrum;
 pub mod correlation;
 pub mod cwt;
 pub mod emd;
@@ -15,6 +16,7 @@ pub mod wpd;
 
 pub use ar::{ar_psd, burg_ar, ArModel};
 pub use bandpower::{bandpower, peak_frequency_in_band};
+pub use bispectrum::{compute_bispectrum, BispectrumResult};
 pub use correlation::{
     autocorrelation, cross_correlation, estimate_lag, CrossCorrelation, LagEstimate,
 };
