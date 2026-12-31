@@ -1,24 +1,24 @@
 # biosignal-kit
 
-Pure-Rust, zero-dependency biomedical signal processing library for ECG, PPG, EEG, EDA, EMG, respiration, sleep, and IMU analysis.
+Pure-Rust, zero-dependency biomedical signal processing library for ECG, PPG, EEG, EOG, EDA, EMG, respiration, sleep, and IMU analysis.
 
 ## Design Principles
 
 - **Zero runtime dependencies**: compiles offline in pure `std` Rust with deterministic PRNGs for reproducible tests.
-- **Clinical & DSP rigor**: zero-phase `filtfilt` filtering, linear-phase windowed-sinc FIR filters, Welford numerically stable variance, Pan-Tompkins QRS enhancement, Task Force (1996) HRV metrics, and AASM hypnogram analysis.
+- **Clinical & DSP rigor**: zero-phase `filtfilt` filtering, Butterworth/Chebyshev/Bessel SOS cascades, linear-phase windowed-sinc FIR filters, Pan-Tompkins QRS enhancement, Task Force (1996) & nonlinear HRV metrics, and AASM sleep analysis.
 - **Verified modular architecture**: every module is self-contained and covered by deterministic unit and end-to-end integration tests via `cargo test`.
 
 ## Modules Implemented
 
-- `error`: unified `BiosignalError` enum and `Result<T>` alias
-- `signal` & `multichannel`: validated single-channel `Signal` and synchronized `MultiChannelSignal` with channel selection, CAR, reference, and bipolar derivations
+- `error`, `signal` & `linalg`: unified `BiosignalError`, validated `Signal`, symmetric eigensolver & Cholesky/QR linear algebra core
+- `multichannel`: synchronized `MultiChannelSignal`, CAR/bipolar derivations, PCA whitening, FastICA, Common Spatial Patterns (CSP), Surface Laplacian, and pairwise Granger causality
 - `stats`, `normalize` & `features`: descriptive/robust statistics, scaling, ZCR, line length, TKEO, and Higuchi fractal dimension
 - `synth`: deterministic `DeterministicRng`, sine wave, Gaussian noise, baseline wander, PQRST ECG, and arterial PPG generators
-- `window`, `spectral` & `wavelet`: taper windows, radix-2 FFT/IFFT, Welch PSD, Lomb-Scargle, STFT spectrogram, cross-correlation/lag, Hilbert analytic signal, and Haar/db4 wavelet denoising
-- `filter`: moving average, EMA, DC blocker, RBJ `Biquad`, cascaded SOS Butterworth, windowed-sinc `FirFilter`, `filtfilt`, Savitzky-Golay, median/Hampel, and adaptive NLMS powerline cancellation
-- `ecg` & `hrv`: Pan-Tompkins, R-peak detection, RR cleaning, QTc, ECG SQI, J+60ms ST morphology, and time/frequency/geometric/nonlinear HRV suites
-- `ppg`, `eeg`, `sleep`, `eda`, `emg`, `resp` & `imu`: pulse wave hemodynamics, EEG bandpower/Hjorth/spindles/coherence/PLV, AASM hypnogram metrics, EDA SCR, EMG fatigue, respiration, and triaxial IMU step/ENMO analysis
-- `resample`, `streaming` & `io`: linear/cubic resamplers, `RingBuffer`, Welford online stats, and zero-dependency CSV / EDF readers and writers
+- `window`, `spectral` & `wavelet`: taper windows, radix-2 FFT/IFFT, Welch PSD, Burg AR PSD, Lomb-Scargle, STFT/ISTFT, Morlet CWT, EMD, Haar/db4 DWT/IDWT & WPD, cross-correlation/lag, and Hilbert analytic signal
+- `filter`: moving average, EMA, DC blocker, RBJ `Biquad`, Butterworth/Chebyshev Type I/Bessel SOS cascades, harmonic powerline notch bank, windowed-sinc `FirFilter`, `filtfilt`, Savitzky-Golay, median/Hampel, NLMS adaptive canceller, and 1D/multi-state Kalman filters
+- `ecg` & `hrv`: Pan-Tompkins, R-peak detection, RR cleaning, QTc, ECG SQI, P/Q/S/T delineation, J+60ms ST morphology, arrhythmia/AF screening, Heart Rate Turbulence (TO/TS), ECG-Derived Respiration (EDR), MMA T-Wave Alternans (TWA); time/frequency/geometric/Poincaré/entropy/DFA/MSE/RQA HRV suites
+- `ppg`, `eeg`, `eog`, `sleep`, `eda`, `emg`, `resp` & `imu`: PPG morphology/APG/SQI/PTT blood pressure/SpO2; EEG bandpower, Frontal Alpha Asymmetry (FAA), Hjorth, ERP, spindles, K-complexes, PAC, microstates, coherence/PLV; EOG blink/saccade & ocular regression; AASM hypnogram & rule-based EEG sleep staging; EDA tonic/phasic SCR; EMG onset/fatigue; respiration, apnea/hypopnea & RSA; triaxial IMU VM/ENMO/steps & 6-DOF Madgwick AHRS orientation
+- `resample`, `streaming` & `io`: linear/cubic resamplers, `RingBuffer`, Welford online stats, real-time R-peak & sliding-window HRV trackers, and zero-dependency CSV, EDF/EDF+ TAL, 24-bit BioSemi BDF, and PhysioNet WFDB readers/writers
 
 ## Quick Start
 
