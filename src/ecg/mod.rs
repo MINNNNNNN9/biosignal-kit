@@ -2,6 +2,7 @@
 
 pub mod arrhythmia;
 pub mod delineation;
+pub mod edr;
 pub mod hr_turbulence;
 pub mod morphology;
 pub mod pan_tompkins;
@@ -9,9 +10,11 @@ pub mod qtc;
 pub mod rpeak;
 pub mod rr_clean;
 pub mod sqi;
+pub mod twa;
 
 pub use arrhythmia::{screen_rr_rhythm, ArrhythmiaConfig, ArrhythmiaScreening, RhythmClass};
 pub use delineation::{delineate_ecg_beats, BeatFiducials, DelineationSummary};
+pub use edr::{extract_edr, EdrConfig, EdrMethod, EdrResult};
 pub use hr_turbulence::{
     compute_heart_rate_turbulence, HrtConfig, HrtMeasurement, HrtSummary,
 };
@@ -23,3 +26,4 @@ pub use qtc::{compute_qtc_all, correct_qt, QtcFormula, QtcSummary};
 pub use rpeak::{detect_r_peaks, rr_intervals_ms};
 pub use rr_clean::{clean_rr_intervals, CleanedRr, RrCleanConfig};
 pub use sqi::{compute_ecg_sqi, EcgSqi};
+pub use twa::{compute_twa_mma, TwaConfig, TwaResult};
