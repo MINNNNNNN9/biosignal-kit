@@ -5,6 +5,6 @@ edition = "2021"
 description = "Pure-Rust, zero-dependency biomedical signal processing library (ECG, PPG, EEG, HRV, filters, spectral analysis)"
 license = "MIT OR Apache-2.0"
 keywords = ["biomedical", "ecg", "ppg", "hrv", "dsp"]
-categories = ["science", "algorithms", "no-std"]
+categories = ["science", "algorithms"]
 
 [dependencies]
