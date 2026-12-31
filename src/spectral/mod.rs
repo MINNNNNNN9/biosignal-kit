@@ -19,4 +19,4 @@ pub use hilbert::{
 };
 pub use lomb_scargle::lomb_scargle;
 pub use psd::{periodogram, welch_psd, PsdEstimate};
-pub use stft::{stft_spectrogram, Spectrogram, StftConfig};
+pub use stft::{istft, stft_complex, stft_spectrogram, ComplexStft, Spectrogram, StftConfig};
