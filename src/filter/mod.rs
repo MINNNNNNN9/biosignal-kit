@@ -2,10 +2,12 @@
 
 pub mod adaptive;
 pub mod basic;
+pub mod bessel;
 pub mod biquad;
 pub mod butterworth;
 pub mod chebyshev;
 pub mod fir;
+pub mod harmonic_notch;
 pub mod kalman;
 pub mod nonlinear;
 pub mod savgol;
@@ -13,10 +15,12 @@ pub mod zero_phase;
 
 pub use adaptive::{cancel_powerline_nlms, AdaptiveResult, NlmsFilter};
 pub use basic::{dc_blocker, exponential_moving_average, moving_average};
+pub use bessel::BesselCascade;
 pub use biquad::Biquad;
 pub use butterworth::SosCascade;
 pub use chebyshev::ChebyshevCascade;
 pub use fir::{convolve, FirFilter};
+pub use harmonic_notch::HarmonicNotchBank;
 pub use kalman::{Kalman1D, LinearKalmanFilter};
 pub use nonlinear::{hampel_filter, median_filter, HampelResult};
 pub use savgol::{savgol_smooth, SavGolWindow};

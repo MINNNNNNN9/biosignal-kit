@@ -11,6 +11,7 @@ pub mod lomb_scargle;
 pub mod psd;
 pub mod stft;
 pub mod wavelet;
+pub mod wpd;
 
 pub use ar::{ar_psd, burg_ar, ArModel};
 pub use bandpower::{bandpower, peak_frequency_in_band};
@@ -31,3 +32,4 @@ pub use wavelet::{
     dwt_multilevel, dwt_step, idwt_multilevel, idwt_step, wavelet_denoise, WaveletDecomposition,
     WaveletFamily,
 };
+pub use wpd::{wpd_decompose, wpd_reconstruct, WaveletPacketTree};

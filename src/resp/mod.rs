@@ -2,10 +2,12 @@
 //! and apnea/hypopnea event detection.
 
 pub mod apnea;
+pub mod rsa;
 
 pub use apnea::{
     detect_apnea_hypopnea, ApneaConfig, ApneaEvent, ApneaEventKind, ApneaSummary,
 };
+pub use rsa::{compute_rsa, RsaBreath, RsaSummary};
 
 use crate::error::{BiosignalError, Result};
 use crate::filter::SosCascade;

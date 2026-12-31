@@ -1,10 +1,15 @@
 //! Photoplethysmogram (PPG) pulse wave analysis: systolic peak detection,
 //! pulse foot (onset) localization, systolic rise time, and pulse rate estimation.
 
+pub mod blood_pressure;
 pub mod hemodynamics;
 pub mod morphology;
 pub mod sqi;
 
+pub use blood_pressure::{
+    calibrate_ptt_bp, estimate_bp_from_ptt, BpCalibration, BpCalibrationPoint, BpEstimate,
+    BpModelKind,
+};
 pub use hemodynamics::{
     compute_ptt_ms, estimate_spo2_ratio, pulse_wave_velocity_m_s, PttSummary, Spo2Estimate,
 };
