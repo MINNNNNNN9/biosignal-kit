@@ -335,7 +335,7 @@ pub fn parse_bdf(data: &[u8]) -> Result<BdfFile> {
     }
 
     let mut signals = Vec::with_capacity(num_signals);
-    for (hdr, samples) in signal_headers.iter().zip(channel_data.into_iter()) {
+    for (hdr, samples) in signal_headers.iter().zip(channel_data) {
         let fs = hdr.samples_per_record as f64 / record_duration_sec;
         let mut sig = Signal::new(samples, fs)?;
         if !hdr.label.is_empty() {

@@ -33,8 +33,8 @@ fn fit_ols_rss(design_rows: &[Vec<f64>], target: &[f64]) -> Result<f64> {
         for i in 0..k {
             let ri = row[i];
             xty[i] += ri * y;
-            for j in i..k {
-                let acc = xtx.get(i, j) + ri * row[j];
+            for (j, &rj) in row.iter().enumerate().take(k).skip(i) {
+                let acc = xtx.get(i, j) + ri * rj;
                 xtx.set(i, j, acc);
             }
         }

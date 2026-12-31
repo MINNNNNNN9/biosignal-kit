@@ -142,8 +142,8 @@ pub fn fit_csp(
     // Whitening transform P = Lambda^{-1/2} * U^T
     let eig_c = jacobi_eigen_symmetric(&cov_c, 500, 1e-12)?;
     let mut inv_sqrt = Matrix::zeros(c, c)?;
-    for i in 0..c {
-        let lam = eig_c.eigenvalues[i].max(1e-12);
+    for (i, &ev) in eig_c.eigenvalues.iter().enumerate().take(c) {
+        let lam = ev.max(1e-12);
         inv_sqrt.set(i, i, 1.0 / lam.sqrt());
     }
     let p = inv_sqrt.matmul(&eig_c.eigenvectors.transpose())?;
@@ -231,7 +231,7 @@ mod tests {
     #[test]
     fn rejects_invalid_num_pairs() {
         let t = make_trial(100.0, 100, 1.0, 1.0, 0.0);
-        assert!(fit_csp(&[t.clone()], &[t.clone()], 0).is_err());
-        assert!(fit_csp(&[t.clone()], &[t], 3).is_err());
+        assert!(fit_csp(std::slice::from_ref(&t), std::slice::from_ref(&t), 0).is_err());
+        assert!(fit_csp(std::slice::from_ref(&t), std::slice::from_ref(&t), 3).is_err());
     }
 }
