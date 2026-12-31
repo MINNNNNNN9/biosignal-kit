@@ -2,6 +2,7 @@
 
 pub mod arrhythmia;
 pub mod delineation;
+pub mod hr_turbulence;
 pub mod morphology;
 pub mod pan_tompkins;
 pub mod qtc;
@@ -11,6 +12,9 @@ pub mod sqi;
 
 pub use arrhythmia::{screen_rr_rhythm, ArrhythmiaConfig, ArrhythmiaScreening, RhythmClass};
 pub use delineation::{delineate_ecg_beats, BeatFiducials, DelineationSummary};
+pub use hr_turbulence::{
+    compute_heart_rate_turbulence, HrtConfig, HrtMeasurement, HrtSummary,
+};
 pub use morphology::{
     estimate_isoelectric_baseline, measure_st_segments, BeatStMeasurement, StConfig, StSummary,
 };
