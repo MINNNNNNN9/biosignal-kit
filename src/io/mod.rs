@@ -1,10 +1,12 @@
 //! Zero-dependency biomedical signal I/O formats (CSV, EDF/EDF+ TAL, and PhysioNet WFDB).
 
+pub mod bdf;
 pub mod csv;
 pub mod edf;
 pub mod edf_plus;
 pub mod wfdb;
 
+pub use bdf::{parse_bdf, write_bdf, BdfFile, BdfHeader, BdfSignalHeader, BdfWriteMeta};
 pub use csv::{parse_csv, write_signals_csv, CsvTable};
 pub use edf::{parse_edf, write_edf, EdfFile, EdfHeader, EdfSignalHeader, EdfWriteMeta};
 pub use edf_plus::{parse_edf_plus_tals, write_edf_plus_tals, EdfAnnotation, TalRecord};
