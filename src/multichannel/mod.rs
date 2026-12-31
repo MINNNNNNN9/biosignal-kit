@@ -1,6 +1,7 @@
 //! Synchronized multi-channel biomedical recording container, channel selection, re-referencing (CAR / reference / bipolar), and PCA/ICA decomposition.
 
 pub mod csp;
+pub mod dtf;
 pub mod granger;
 pub mod ica;
 pub mod laplacian;
@@ -8,6 +9,7 @@ pub mod pca;
 pub mod pdc;
 
 pub use csp::{fit_csp, CspModel};
+pub use dtf::{compute_dtf, DtfResult};
 pub use granger::{granger_causality, GrangerResult};
 pub use ica::{fast_ica, FastIcaConfig, FastIcaModel};
 pub use laplacian::{
