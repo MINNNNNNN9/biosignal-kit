@@ -3,6 +3,7 @@
 pub mod bands;
 pub mod connectivity;
 pub mod hjorth;
+pub mod kcomplex;
 pub mod spectral_features;
 pub mod spindle;
 
@@ -12,6 +13,7 @@ pub use connectivity::{
     CoherenceSpectrum,
 };
 pub use hjorth::{compute_hjorth, HjorthParameters};
+pub use kcomplex::{detect_k_complexes, KComplex, KComplexConfig};
 pub use spectral_features::{
     median_frequency, sef95, spectral_edge_frequency, spectral_entropy,
 };
