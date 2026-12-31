@@ -1,4 +1,8 @@
-//! Synchronized multi-channel biomedical recording container, channel selection, and re-referencing (CAR / reference / bipolar).
+//! Synchronized multi-channel biomedical recording container, channel selection, re-referencing (CAR / reference / bipolar), and PCA/ICA decomposition.
+
+pub mod pca;
+
+pub use pca::{compute_pca, PcaModel};
 
 use crate::error::{BiosignalError, Result};
 use crate::signal::{validate_sample_rate, Signal};
