@@ -1,4 +1,11 @@
-//! Sleep architecture and AASM hypnogram summary metrics (SE, WASO, SOL, REM/NREM ratios).
+//! Sleep architecture, AASM hypnogram summary metrics (SE, WASO, SOL, REM/NREM ratios),
+//! and rule-based single-channel EEG epoch sleep staging.
+
+pub mod staging;
+
+pub use staging::{
+    stage_eeg_epoch, stage_eeg_recording, EpochStagingFeatures, SleepStagingConfig, StagedEpoch,
+};
 
 use crate::error::{BiosignalError, Result};
 

@@ -9,6 +9,7 @@ pub mod ecg;
 pub mod eda;
 pub mod eeg;
 pub mod emg;
+pub mod eog;
 pub mod error;
 pub mod features;
 pub mod filter;

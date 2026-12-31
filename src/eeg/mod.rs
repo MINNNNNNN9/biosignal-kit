@@ -2,6 +2,7 @@
 
 pub mod bands;
 pub mod connectivity;
+pub mod erp;
 pub mod hjorth;
 pub mod kcomplex;
 pub mod microstate;
@@ -14,6 +15,7 @@ pub use connectivity::{
     band_coherence, band_phase_locking_value, magnitude_squared_coherence, phase_locking_value,
     CoherenceSpectrum,
 };
+pub use erp::{compute_erp, extract_erp_component, ErpComponent, ErpConfig, ErpPolarity, ErpResult};
 pub use hjorth::{compute_hjorth, HjorthParameters};
 pub use kcomplex::{detect_k_complexes, KComplex, KComplexConfig};
 pub use microstate::{
