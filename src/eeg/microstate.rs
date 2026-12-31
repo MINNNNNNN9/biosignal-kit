@@ -339,8 +339,8 @@ mod tests {
             // Oscillatory amplitude modulation with polarity flips (tests polarity invariance!)
             let amp = (TAU * 10.0 * t as f64 / fs).sin();
             let active = if (t / 50) % 2 == 0 { &map_a } else { &map_b };
-            for ch in 0..4 {
-                rows[ch][t] = amp * active[ch];
+            for (row, &w) in rows.iter_mut().zip(active.iter()) {
+                row[t] = amp * w;
             }
         }
 
