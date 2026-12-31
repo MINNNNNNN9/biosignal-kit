@@ -5,6 +5,7 @@ pub mod blood_pressure;
 pub mod hemodynamics;
 pub mod morphology;
 pub mod sqi;
+pub mod stiffness;
 
 pub use blood_pressure::{
     calibrate_ptt_bp, estimate_bp_from_ptt, BpCalibration, BpCalibrationPoint, BpEstimate,
@@ -15,6 +16,7 @@ pub use hemodynamics::{
 };
 pub use morphology::{analyze_ppg_apg, compute_apg, ApgSummary, ApgWaves};
 pub use sqi::{compute_ppg_sqi, PpgSqi};
+pub use stiffness::{analyze_arterial_stiffness, ArterialStiffnessSummary, BeatStiffness};
 
 use crate::error::{BiosignalError, Result};
 use crate::filter::SosCascade;
