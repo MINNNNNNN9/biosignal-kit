@@ -1,11 +1,16 @@
 //! Electroencephalogram (EEG) and sleep-staging analysis primitives.
 
 pub mod bands;
+pub mod connectivity;
 pub mod hjorth;
 pub mod spectral_features;
 pub mod spindle;
 
 pub use bands::{compute_eeg_bandpowers, EegBandpowers};
+pub use connectivity::{
+    band_coherence, band_phase_locking_value, magnitude_squared_coherence, phase_locking_value,
+    CoherenceSpectrum,
+};
 pub use hjorth::{compute_hjorth, HjorthParameters};
 pub use spectral_features::{
     median_frequency, sef95, spectral_edge_frequency, spectral_entropy,

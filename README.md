@@ -1,23 +1,24 @@
 # biosignal-kit
 
-Pure-Rust, zero-dependency biomedical signal processing library for ECG, PPG, and HRV analysis.
+Pure-Rust, zero-dependency biomedical signal processing library for ECG, PPG, EEG, EDA, EMG, respiration, sleep, and IMU analysis.
 
 ## Design Principles
 
 - **Zero runtime dependencies**: compiles offline in pure `std` Rust with deterministic PRNGs for reproducible tests.
-- **Clinical & DSP rigor**: zero-phase `filtfilt` filtering, Welford numerically stable variance, Pan-Tompkins QRS enhancement, and Task Force (1996) HRV metrics.
-- **Verified modular architecture**: every module is self-contained and covered by deterministic unit and integration tests via `cargo test`.
+- **Clinical & DSP rigor**: zero-phase `filtfilt` filtering, linear-phase windowed-sinc FIR filters, Welford numerically stable variance, Pan-Tompkins QRS enhancement, Task Force (1996) HRV metrics, and AASM hypnogram analysis.
+- **Verified modular architecture**: every module is self-contained and covered by deterministic unit and end-to-end integration tests via `cargo test`.
 
 ## Modules Implemented
 
 - `error`: unified `BiosignalError` enum and `Result<T>` alias
-- `signal`: validated single-channel `Signal` struct with metadata and time-based slicing
-- `stats`: descriptive (`mean`, `variance`, `std_dev`, `rms`, `peak_to_peak`) and robust (`median`, `percentile`, `iqr`, `mad`) statistics
-- `normalize`: `z_score`, `min_max_scale`, `robust_z_score`, `remove_mean`
-- `synth`: deterministic `DeterministicRng`, `sine_wave`, `gaussian_noise`, `baseline_wander`, `ecg::generate_ecg` (5-Gaussian PQRST), `ppg::generate_ppg`
-- `filter`: `moving_average`, `exponential_moving_average`, `dc_blocker`, `Biquad` (lowpass, highpass, bandpass, 50/60 Hz notch), and zero-phase `filtfilt`
-- `ecg`: Pan-Tompkins preprocessing (`derivative_5pt`, `pan_tompkins_energy`), adaptive `detect_r_peaks`, and `rr_intervals_ms`
-- `hrv`: Task Force time-domain metrics (`SDNN`, `RMSSD`, `SDSD`, `NN50`, `pNN50`, `NN20`, `pNN20`, `mean_hr_bpm`)
+- `signal` & `multichannel`: validated single-channel `Signal` and synchronized `MultiChannelSignal` with channel selection, CAR, reference, and bipolar derivations
+- `stats`, `normalize` & `features`: descriptive/robust statistics, scaling, ZCR, line length, TKEO, and Higuchi fractal dimension
+- `synth`: deterministic `DeterministicRng`, sine wave, Gaussian noise, baseline wander, PQRST ECG, and arterial PPG generators
+- `window`, `spectral` & `wavelet`: taper windows, radix-2 FFT/IFFT, Welch PSD, Lomb-Scargle, STFT spectrogram, cross-correlation/lag, Hilbert analytic signal, and Haar/db4 wavelet denoising
+- `filter`: moving average, EMA, DC blocker, RBJ `Biquad`, cascaded SOS Butterworth, windowed-sinc `FirFilter`, `filtfilt`, Savitzky-Golay, median/Hampel, and adaptive NLMS powerline cancellation
+- `ecg` & `hrv`: Pan-Tompkins, R-peak detection, RR cleaning, QTc, ECG SQI, J+60ms ST morphology, and time/frequency/geometric/nonlinear HRV suites
+- `ppg`, `eeg`, `sleep`, `eda`, `emg`, `resp` & `imu`: pulse wave hemodynamics, EEG bandpower/Hjorth/spindles/coherence/PLV, AASM hypnogram metrics, EDA SCR, EMG fatigue, respiration, and triaxial IMU step/ENMO analysis
+- `resample`, `streaming` & `io`: linear/cubic resamplers, `RingBuffer`, Welford online stats, and zero-dependency CSV / EDF readers and writers
 
 ## Quick Start
 
