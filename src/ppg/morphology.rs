@@ -120,24 +120,14 @@ fn first_local_max(data: &[f64], start: usize, end: usize) -> Option<usize> {
     if end <= start + 1 {
         return None;
     }
-    for i in (start + 1)..end {
-        if data[i] >= data[i - 1] && data[i] > data[i + 1] {
-            return Some(i);
-        }
-    }
-    None
+    ((start + 1)..end).find(|&i| data[i] >= data[i - 1] && data[i] > data[i + 1])
 }
 
 fn first_local_min(data: &[f64], start: usize, end: usize) -> Option<usize> {
     if end <= start + 1 {
         return None;
     }
-    for i in (start + 1)..end {
-        if data[i] <= data[i - 1] && data[i] < data[i + 1] {
-            return Some(i);
-        }
-    }
-    None
+    ((start + 1)..end).find(|&i| data[i] <= data[i - 1] && data[i] < data[i + 1])
 }
 
 /// Analyzes beat-by-beat Acceleration Photoplethysmogram (`a, b, c, d, e`) landmarks
