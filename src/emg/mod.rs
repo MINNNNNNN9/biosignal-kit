@@ -1,7 +1,11 @@
 //! Surface Electromyography (sEMG) time- and frequency-domain activation, onset, and fatigue metrics.
 
+pub mod mvc;
 pub mod onset;
 
+pub use mvc::{
+    calibrate_mvc, compute_co_contraction_index, normalize_percent_mvc, CciResult, MvcCalibration,
+};
 pub use onset::{detect_emg_onsets, EmgBurst, EmgOnsetConfig};
 
 use crate::eeg::median_frequency;
