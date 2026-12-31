@@ -2,6 +2,7 @@
 
 pub mod bandpower;
 pub mod correlation;
+pub mod cwt;
 pub mod fft;
 pub mod hilbert;
 pub mod lomb_scargle;
@@ -13,6 +14,7 @@ pub use bandpower::{bandpower, peak_frequency_in_band};
 pub use correlation::{
     autocorrelation, cross_correlation, estimate_lag, CrossCorrelation, LagEstimate,
 };
+pub use cwt::{log_spaced_freqs, morlet_cwt, MorletCwt};
 pub use fft::{fft_radix2, fft_real, ifft_radix2, Complex64};
 pub use hilbert::{
     analytic_signal, hilbert_analysis, instantaneous_envelope, instantaneous_frequency,
