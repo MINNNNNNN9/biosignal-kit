@@ -1,5 +1,6 @@
 //! Electroencephalogram (EEG) and sleep-staging analysis primitives.
 
+pub mod asr;
 pub mod asymmetry;
 pub mod bands;
 pub mod connectivity;
@@ -8,13 +9,19 @@ pub mod hjorth;
 pub mod kcomplex;
 pub mod microstate;
 pub mod pac;
+pub mod riemann;
 pub mod spectral_features;
 pub mod spindle;
 
+pub use asr::{AsrConfig, AsrModel};
 pub use asymmetry::{
     compute_band_asymmetry, compute_frontal_alpha_asymmetry, BandAsymmetry,
 };
 pub use bands::{compute_eeg_bandpowers, EegBandpowers};
+pub use riemann::{
+    log_euclidean_distance, log_euclidean_mean, spd_exp, spd_inv_sqrt, spd_log,
+    tangent_space_project,
+};
 pub use connectivity::{
     band_coherence, band_phase_locking_value, magnitude_squared_coherence, phase_locking_value,
     CoherenceSpectrum,
