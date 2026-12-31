@@ -7,6 +7,7 @@ pub mod hilbert;
 pub mod lomb_scargle;
 pub mod psd;
 pub mod stft;
+pub mod wavelet;
 
 pub use bandpower::{bandpower, peak_frequency_in_band};
 pub use correlation::{
@@ -20,3 +21,7 @@ pub use hilbert::{
 pub use lomb_scargle::lomb_scargle;
 pub use psd::{periodogram, welch_psd, PsdEstimate};
 pub use stft::{istft, stft_complex, stft_spectrogram, ComplexStft, Spectrogram, StftConfig};
+pub use wavelet::{
+    dwt_multilevel, dwt_step, idwt_multilevel, idwt_step, wavelet_denoise, WaveletDecomposition,
+    WaveletFamily,
+};
