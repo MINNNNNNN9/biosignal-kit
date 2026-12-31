@@ -421,8 +421,9 @@ pub fn parse_wfdb_signals(header: &WfdbHeader, data: &[u8]) -> Result<WfdbRecord
                     actual: data.len(),
                 });
             }
-            for chunk in data[..required_bytes].chunks_exact(2) {
-                raw_samples.push(i16::from_le_bytes([chunk[0], chunk[1]]));
+            let (chunks, _) = data[..required_bytes].as_chunks::<2>();
+            for &chunk in chunks {
+                raw_samples.push(i16::from_le_bytes(chunk));
             }
         }
         WfdbFormat::Format212 => {
@@ -434,7 +435,8 @@ pub fn parse_wfdb_signals(header: &WfdbHeader, data: &[u8]) -> Result<WfdbRecord
                     actual: data.len(),
                 });
             }
-            for chunk in data[..required_bytes].chunks_exact(3) {
+            let (chunks, _) = data[..required_bytes].as_chunks::<3>();
+            for &chunk in chunks {
                 let b0 = chunk[0] as u16;
                 let b1 = chunk[1] as u16;
                 let b2 = chunk[2] as u16;
@@ -500,8 +502,8 @@ pub fn write_wfdb_signals(header: &WfdbHeader, channels: &[Vec<f64>]) -> Result<
     let mut raw_samples = Vec::with_capacity(total_samples);
 
     for t in 0..n_samples {
-        for (ch, spec) in header.signals.iter().enumerate() {
-            let raw_f = (channels[ch][t] * spec.adc_gain + spec.baseline as f64).round();
+        for (ch_samples, spec) in channels.iter().zip(header.signals.iter()) {
+            let raw_f = (ch_samples[t] * spec.adc_gain + spec.baseline as f64).round();
             let raw_i16 = match format {
                 WfdbFormat::Format16 => raw_f.clamp(i16::MIN as f64, i16::MAX as f64) as i16,
                 WfdbFormat::Format212 => raw_f.clamp(-2048.0, 2047.0) as i16,

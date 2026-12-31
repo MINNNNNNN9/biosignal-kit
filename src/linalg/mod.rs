@@ -457,8 +457,8 @@ mod tests {
 
         // Reconstruct V * diag(lambda) * V^T == A
         let mut d = Matrix::zeros(3, 3).unwrap();
-        for i in 0..3 {
-            d.set(i, i, eig.eigenvalues[i]);
+        for (i, &lam) in eig.eigenvalues.iter().enumerate().take(3) {
+            d.set(i, i, lam);
         }
         let rec = eig
             .eigenvectors

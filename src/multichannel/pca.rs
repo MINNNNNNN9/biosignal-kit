@@ -99,8 +99,7 @@ pub fn compute_pca(
     let mut whitening_matrix = Matrix::zeros(k, c)?;
     let mut dewhitening_matrix = Matrix::zeros(c, k)?;
 
-    for j in 0..k {
-        let lam = eigenvalues[j];
+    for (j, &lam) in eigenvalues.iter().enumerate().take(k) {
         let inv_sqrt = if lam > 1e-12 { 1.0 / lam.sqrt() } else { 0.0 };
         let sqrt_lam = lam.sqrt();
         for r in 0..c {
