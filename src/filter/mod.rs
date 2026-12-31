@@ -2,6 +2,7 @@
 
 pub mod adaptive;
 pub mod basic;
+pub mod bessel;
 pub mod biquad;
 pub mod butterworth;
 pub mod chebyshev;
@@ -13,6 +14,7 @@ pub mod zero_phase;
 
 pub use adaptive::{cancel_powerline_nlms, AdaptiveResult, NlmsFilter};
 pub use basic::{dc_blocker, exponential_moving_average, moving_average};
+pub use bessel::BesselCascade;
 pub use biquad::Biquad;
 pub use butterworth::SosCascade;
 pub use chebyshev::ChebyshevCascade;
