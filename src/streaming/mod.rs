@@ -1,8 +1,10 @@
 //! Real-time streaming primitives: fixed-capacity ring buffer, online Welford statistics,
-//! sliding-window statistics, and sample-by-sample ECG R-peak detection.
+//! sliding-window statistics, sample-by-sample ECG R-peak detection, and real-time HRV tracking.
 
+pub mod hrv;
 pub mod rpeak;
 
+pub use hrv::{StreamingHrvConfig, StreamingHrvSnapshot, StreamingHrvTracker};
 pub use rpeak::{RPeakEvent, StreamingRPeakConfig, StreamingRPeakDetector};
 
 use crate::error::{BiosignalError, Result};

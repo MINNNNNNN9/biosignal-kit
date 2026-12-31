@@ -1,4 +1,11 @@
-//! Triaxial accelerometer (IMU) analysis: Vector Magnitude (VM), ENMO, step detection, and activity intensity.
+//! Triaxial accelerometer & 6-DOF IMU analysis: Vector Magnitude (VM), ENMO, step detection,
+//! activity intensity, and Madgwick AHRS orientation estimation.
+
+pub mod orientation;
+
+pub use orientation::{
+    estimate_orientation_6dof, EulerAngles, MadgwickFilter, Quaternion,
+};
 
 use crate::error::{BiosignalError, Result};
 use crate::filter::basic::moving_average;
