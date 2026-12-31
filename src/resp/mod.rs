@@ -2,10 +2,14 @@
 //! and apnea/hypopnea event detection.
 
 pub mod apnea;
+pub mod baroreflex;
 pub mod rsa;
 
 pub use apnea::{
     detect_apnea_hypopnea, ApneaConfig, ApneaEvent, ApneaEventKind, ApneaSummary,
+};
+pub use baroreflex::{
+    compute_baroreflex_sequence, BrsConfig, BrsDirection, BrsSequence, BrsSummary,
 };
 pub use rsa::{compute_rsa, RsaBreath, RsaSummary};
 
