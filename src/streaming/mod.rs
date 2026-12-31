@@ -2,9 +2,14 @@
 //! sliding-window statistics, sample-by-sample ECG R-peak detection, and real-time HRV tracking.
 
 pub mod hrv;
+pub mod multichannel;
 pub mod rpeak;
 
 pub use hrv::{StreamingHrvConfig, StreamingHrvSnapshot, StreamingHrvTracker};
+pub use multichannel::{
+    regularized_covariance, MultiChannelRingBuffer, StreamingBciBackend, StreamingBciPipeline,
+    StreamingBciPrediction, StreamingSpatialFilter,
+};
 pub use rpeak::{RPeakEvent, StreamingRPeakConfig, StreamingRPeakDetector};
 
 use crate::error::{BiosignalError, Result};
